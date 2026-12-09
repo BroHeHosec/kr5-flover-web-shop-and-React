@@ -1,0 +1,6 @@
+/* ТВОИ исходные стили — подключены как есть */
+@import './styles/style.css';
+@import './styles/responsive.css';
+
+/* Новые фичи: квиз, конструктор, AR, календарь, корзина-drawer */
+@import './styles-new/features.css';

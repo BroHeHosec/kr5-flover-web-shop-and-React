@@ -1,0 +1,249 @@
+/* =========================================
+   НОВЫЕ ФИЧИ — стили
+   ========================================= */
+
+/* ---------- Баннер ближайшего события в шапке (фича 4) ---------- */
+.upcoming-banner {
+  background: #fce8ed;
+  color: #4a2c35;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid #f2b8c6;
+}
+.upcoming-banner a {
+  color: #b84a6d;
+  font-weight: 600;
+}
+
+/* ---------- Drawer корзины ---------- */
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1500;
+}
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(420px, 100%);
+  background: #fff;
+  z-index: 1600;
+  display: flex; flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+}
+.drawer-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #f0e6e8;
+}
+.drawer-head h2 { margin: 0; font-size: 20px; }
+.drawer-close {
+  background: none; border: none; font-size: 20px; cursor: pointer;
+  color: #4a2c35; padding: 6px; border-radius: 6px;
+}
+.drawer-close:hover { background: #fce8ed; }
+.drawer-empty { padding: 40px 20px; text-align: center; color: #777; }
+.cart-list { list-style: none; padding: 0; margin: 0; overflow-y: auto; flex: 1; }
+.cart-item {
+  display: grid; grid-template-columns: 1fr auto auto;
+  gap: 10px; align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f5eef0;
+}
+.cart-price { font-size: 13px; color: #777; margin-top: 4px; }
+.cart-qty { display: flex; align-items: center; gap: 6px; }
+.cart-qty button {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid #e0d0d5; background: #fff; cursor: pointer;
+  font-size: 16px; color: #4a2c35;
+}
+.cart-qty button:hover { background: #fce8ed; }
+.cart-remove {
+  background: none; border: none; color: #b84a6d; cursor: pointer; font-size: 16px;
+}
+.drawer-foot {
+  padding: 20px; border-top: 1px solid #f0e6e8;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.cart-total { font-size: 18px; }
+.cart-hint { font-size: 13px; color: #777; margin: 0; }
+.cart-hint-free { color: #2e7d32; font-weight: 600; }
+
+/* ---------- Квиз (фича 1) ---------- */
+.quiz-section {
+  max-width: 900px; margin: 40px auto; padding: 0 20px;
+}
+.quiz-progress {
+  display: flex; gap: 8px; justify-content: center; margin-bottom: 30px;
+}
+.quiz-dot {
+  width: 40px; height: 4px; border-radius: 2px; background: #e0d0d5;
+  transition: background 0.3s;
+}
+.quiz-dot.done { background: #b84a6d; }
+.quiz-step h1 {
+  font-size: clamp(24px, 5vw, 34px); text-align: center; margin-bottom: 30px;
+}
+.quiz-options {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.quiz-option {
+  padding: 24px 16px; border-radius: 16px;
+  border: 2px solid #e0d0d5; background: #fff;
+  cursor: pointer; font-size: 16px; font-family: inherit;
+  color: #4a2c35; font-weight: 500;
+  transition: all 0.2s;
+}
+.quiz-option:hover { border-color: #b84a6d; transform: translateY(-2px); }
+.quiz-option.active { border-color: #b84a6d; background: #fce8ed; }
+.quiz-option[style*="--c1"] {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+.quiz-emoji { display: block; font-size: 28px; margin-bottom: 8px; }
+.quiz-back {
+  display: block; margin: 24px auto 0; background: none;
+  border: none; color: #b84a6d; cursor: pointer; font-size: 14px;
+  font-family: inherit;
+}
+.quiz-result h1 { text-align: center; margin-bottom: 30px; }
+.quiz-card-text {
+  background: #fce8ed; padding: 24px; border-radius: 16px;
+  margin: 30px 0; border-left: 4px solid #b84a6d;
+}
+.quiz-card-text h2 { margin-top: 0; font-size: 18px; }
+.quiz-card-text p { font-size: 15px; line-height: 1.7; color: #4a2c35; }
+.quiz-actions {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+
+/* ---------- Конструктор (фича 2) ---------- */
+.builder-section {
+  max-width: 1200px; margin: 40px auto; padding: 0 20px;
+  display: grid; grid-template-columns: 1fr; gap: 30px;
+}
+@media (min-width: 1024px) {
+  .builder-section { grid-template-columns: 260px 1fr 300px; align-items: start; }
+}
+.builder-palette, .builder-summary {
+  background: #fff; padding: 20px; border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.builder-palette h2, .builder-summary h2 { font-size: 18px; margin-bottom: 16px; }
+.palette-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px; border-radius: 10px; cursor: pointer;
+  border: 1px solid transparent; transition: all 0.2s;
+  margin-bottom: 8px; background: #fff; width: 100%;
+  font-family: inherit; text-align: left; color: #4a2c35;
+}
+.palette-item:hover { border-color: #b84a6d; background: #fce8ed; }
+.palette-emoji { font-size: 24px; }
+.palette-price { margin-left: auto; font-size: 13px; color: #777; }
+.bouquet-area {
+  background: #faf5f7; border-radius: 20px; min-height: 420px;
+  position: relative; overflow: hidden; display: flex;
+  align-items: center; justify-content: center;
+  border: 2px dashed #e0d0d5;
+}
+.bouquet-empty { color: #777; text-align: center; padding: 20px; }
+.bouquet-vase {
+  position: relative; width: 100%; height: 100%; min-height: 420px;
+}
+.bouquet-stem {
+  position: absolute; font-size: 40px; cursor: grab;
+  transition: transform 0.15s;
+  user-select: none;
+}
+.bouquet-stem:hover { transform: scale(1.15) rotate(-5deg); }
+.bouquet-stem:active { cursor: grabbing; }
+.summary-row {
+  display: flex; justify-content: space-between; font-size: 14px;
+  padding: 6px 0; color: #4a2c35;
+}
+.summary-total {
+  display: flex; justify-content: space-between; font-size: 18px;
+  font-weight: 700; margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid #f0e6e8;
+}
+.summary-warnings {
+  background: #fff3cd; color: #856404; padding: 10px;
+  border-radius: 8px; font-size: 13px; margin: 12px 0;
+}
+.summary-ok {
+  background: #e8f5e9; color: #2e7d32; padding: 10px;
+  border-radius: 8px; font-size: 13px; margin: 12px 0;
+}
+
+/* ---------- AR-открытка (фича 3) ---------- */
+.card-viewer-section {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 20px;
+  background: #fce8ed; text-align: center;
+}
+.card-scene {
+  width: 100%; max-width: 600px; height: 420px;
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 20px 50px rgba(184,74,109,0.25);
+  margin-bottom: 20px;
+}
+.card-message {
+  font-size: clamp(18px, 4vw, 26px); color: #4a2c35;
+  font-weight: 500; max-width: 600px; line-height: 1.5;
+  margin: 0 auto 24px;
+}
+.card-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+}
+
+/* ---------- Календарь (фича 4) ---------- */
+.calendar-section {
+  max-width: 900px; margin: 40px auto; padding: 0 20px;
+}
+.calendar-form {
+  background: #fff; padding: 24px; border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 30px;
+}
+.calendar-form h2 { font-size: 18px; margin-bottom: 16px; }
+.calendar-inputs {
+  display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px;
+}
+@media (min-width: 768px) {
+  .calendar-inputs { grid-template-columns: 2fr 1fr 1fr; }
+}
+.calendar-inputs input, .calendar-inputs select {
+  width: 100%; padding: 12px; border: 1px solid #e0d0d5;
+  border-radius: 8px; font-size: 15px; font-family: inherit;
+  background: #fafafa; color: #333;
+}
+.calendar-inputs input:focus, .calendar-inputs select:focus {
+  outline: none; border-color: #b84a6d; background: #fff;
+}
+.calendar-list { display: flex; flex-direction: column; gap: 12px; }
+.calendar-item {
+  background: #fff; padding: 16px 20px; border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  display: flex; align-items: center; gap: 16px;
+}
+.calendar-item.soon { border-left: 4px solid #b84a6d; }
+.calendar-item.past { opacity: 0.6; }
+.calendar-date-badge {
+  display: flex; flex-direction: column; align-items: center;
+  background: #fce8ed; color: #b84a6d; border-radius: 10px;
+  padding: 8px 12px; min-width: 60px; font-weight: 700;
+}
+.calendar-date-badge .day { font-size: 22px; line-height: 1; }
+.calendar-date-badge .month { font-size: 11px; text-transform: uppercase; }
+.calendar-item-body { flex: 1; }
+.calendar-item-body h3 { margin: 0 0 4px 0; font-size: 16px; }
+.calendar-item-body p { margin: 0; font-size: 13px; color: #777; }
+.calendar-item-actions { display: flex; gap: 8px; flex-direction: column; }
+.calendar-item-actions button {
+  background: none; border: none; cursor: pointer; font-size: 13px;
+  color: #b84a6d; padding: 4px 8px; border-radius: 6px;
+  font-family: inherit;
+}
+.calendar-item-actions button:hover { background: #fce8ed; }
+.calendar-empty {
+  text-align: center; padding: 40px 20px; color: #777;
+  background: #fff; border-radius: 16px;
+}
